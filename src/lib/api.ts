@@ -1,7 +1,8 @@
+import { Movie } from "@/types";
 import { MovieQuery } from "@/types";
 import { MovieListResponse } from "@/types";
 
-export async function GET(movieQuery: MovieQuery) {
+export async function getMovieList(movieQuery: MovieQuery) {
     const { searchParams } = new URL(movieQuery.url);
 
     const search = searchParams.get("search");
@@ -22,5 +23,20 @@ export async function GET(movieQuery: MovieQuery) {
     const response: MovieListResponse = await fetch(`${process.env.API_URL}/movies/${params}`);
     const result = await response.json();
 
-    return Response;
+    return result;
 }
+
+export async function getMovie(id: number) {
+    const response = await fetch(`${process.env.API_URL}/movies/${id}`);
+    const result: Movie = await response.json();
+
+    return result;
+}
+
+export async function getGenres() {
+    const response = await fetch(`${process.env.API_URL}/genres`);
+    const result = await response.json();
+
+    return result;
+}
+

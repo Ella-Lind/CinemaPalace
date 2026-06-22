@@ -15,6 +15,12 @@
   --font-logo: var(--font-spartan);
 }
 
+.card {
+  background-color: #211818;
+  border: 1px solid #373331;
+  border-radius: 1rem;
+}
+
 body {
   background: var(--background);
   font-family: var(--font-inter);

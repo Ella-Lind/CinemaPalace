@@ -3,13 +3,13 @@ export type Movie = {
     title: string;
     year: number;
     releaseDate: string;
-    genres: array<string>;
+    genres: string[];
     description: string;
     rating: number;
     votes: number;
     runtime: number;
     director: string;
-    cast: array<string>;
+    cast: string[];
     language: string;
     country: string;
     posterUrl: string;
