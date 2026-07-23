@@ -2,12 +2,14 @@
 
 :root {
   --background: #1C1414;
+  --foreground: #211818;
   --gold: #E0BB6C;
   --red: #7E2519;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-foreground: var(--foreground);
   --color-gold: var(--gold);
   --color-red: var(--red);
   --font-paragraf: var(--font-inter);
@@ -18,7 +20,19 @@
 .card {
   background-color: #211818;
   border: 1px solid #373331;
-  border-radius: 1rem;
+  border-radius: 0.3rem;
+}
+
+.pill {
+  background-color: #211818;
+  border: 1px solid #E0BB6C;
+  border-radius: 0.3rem;
+}
+
+.pill.active {
+  background-color: #7E2519;
+  border: 1px solid #E0BB6C;
+  border-radius: 0.3rem;
 }
 
 body {

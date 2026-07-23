@@ -1,33 +1,32 @@
 import { Movie } from "@/types";
 
-export default function MovieBigCard({ movie }: { movie: Movie }){ // TODO better name
+export default function MovieBigCard({ movie, onHomePage }: { movie: Movie, onHomePage: boolean }){ // TODO better name
     return (
-        <div className= "card flex flex-col items-left w-240 gap-2 p-4" >
-            <div className= "flex flex-row items-left gap-130">
-                <h1 className="font-title text-2xl text-gold">
+        <div className= "card flex flex-col w-[90vw] gap-2 p-4" >
+            <div className= "flex flex-row items-center overflow-visible gap-1px w-[92vw] justify-between ">
+                <h1 className="font-title text-gold text-[2.5vw] whitespace-nowrap  h-[3vw]">
                     { movie.title }
                 </h1>
-                <img src="/ribbon.svg" alt="Today in imax" className="w-30  h-auto" />
+                <img src="/ribbon.svg" alt="Today in imax" className="w-[18vw]" />
             </div>
             <div className= "flex flex-row items-center gap-10 w-fill">
                 <iframe
                     src= { movie.trailerUrl }
-                    width="w-2/3"
-                    height="auto"
+                    style={{ width: `55vw`, height: 'auto', aspectRatio: '16 / 9' }}
                     allowFullScreen
                 />
-                <div className= "flex flex-col items-left gap-2" >
-                    <p className= "font-paragraf text-base text-gold w-full">
+                <div className= "flex flex-col gap-2" >
+                    <p className= "font-paragraf text-base text-gold text-[1.5vw] w-full">
                        { movie.description }
                     </p>
-                    <hr className="border-gold w-full" />
-                    <h1 className= "font-paragraf text-base text-gold font-bold">
+                    <div className="w-full h-[0.1vw] bg-gold" />
+                    <h1 className= "font-paragraf text-base text-gold text-[1.5vw] font-bold">
                         Starring
                     </h1>
-                    <p className= "ont-paragraf text-base text-gold" >{movie.cast.join(", ")}</p>
-                    <hr className="border-gold w-full" />
-                    <p className= "ont-paragraf text-base text-gold" >{movie.genres.join(", ")}</p>
-                    <img src="/Ticket.svg" alt="get ticket" className="w-50 h-auto" />
+                    <p className= "ont-paragraf text-base text-gold text-[1.5vw]" >{movie.cast.join(", ")}</p>
+                    <div className="w-full h-[0.1vw] bg-gold" />
+                    <p className= "ont-paragraf text-base text-gold text-[1.5vw]" >{movie.genres.join(", ")}</p>
+                    <img src="/Ticket.svg" alt="get ticket" className="w-[18vw] h-auto" />
                 </div>
             </div>
         </div>
