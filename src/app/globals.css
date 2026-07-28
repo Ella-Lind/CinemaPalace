@@ -5,6 +5,7 @@
   --foreground: #211818;
   --gold: #E0BB6C;
   --red: #7E2519;
+  --border: #373331;
 }
 
 @theme inline {
@@ -12,6 +13,7 @@
   --color-foreground: var(--foreground);
   --color-gold: var(--gold);
   --color-red: var(--red);
+  --color-border: var(--border);
   --font-paragraf: var(--font-inter);
   --font-title: var(--font-cormorant);
   --font-logo: var(--font-spartan);
@@ -23,13 +25,7 @@
   border-radius: 0.3rem;
 }
 
-.pill {
-  background-color: #211818;
-  border: 1px solid #E0BB6C;
-  border-radius: 0.3rem;
-}
-
-.pill.active {
+.card.active {
   background-color: #7E2519;
   border: 1px solid #E0BB6C;
   border-radius: 0.3rem;

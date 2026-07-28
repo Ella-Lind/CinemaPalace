@@ -21,5 +21,5 @@ export type MovieListResponse = {
     limit: number;
     total: number;
     totalPages: number;
-    results: array<Movie>
+    movieList: array<Movie>
 }

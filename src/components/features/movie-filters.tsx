@@ -12,11 +12,12 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
         ));
     };
 
+    const [search, setSearch] = useState('');
     const [sortBy, setSortBy] = useState('Sort by...');
     const [asc, setAsc] = useState(false);
 
     return (
-        <div className="flex flex-col w-[90vw] gap-[1vw]">
+        <section className="flex flex-col w-[90vw] gap-[1vw]">
 
             {/* Top Decorations */}
             <div className="flex flex-col gap-[0.5vw]" >
@@ -24,14 +25,25 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
                 <div className="w-full h-[0.3vw] bg-gold" />
             </div>
             
-            {/* Filters nad Search */}
-            <div className="flex flex-row gap-2" >
-                <div className="flex flex-col w-[30vw]">
-                    <div className="flex flex-row gap-[0.5vw]" >
+            {/* Search bar */}
+            <div className="flex flex-row gap-[2vw]" >
+                <div className="flex flex-col w-auto justify-between">
+                    <div className="relative">
+                        <input
+                            type="text"
+                            placeholder="Search..."
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            className="bg-background text-gold border border-border rounded px-4 py-2 pl-12
+                             outline-none focus:border-gold placeholder:text-gold/50 text-[1.5vw]"
+                        />
+                        <img src="/search_icon.svg" className="absolute left-3 top-1/2 -translate-y-1/2 w-[1.5vw] h-auto color-gold" />
+                    </div>
+                    <div className="flex flex-row gap-[1vw]" >
                         <select
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value)}
-                            className="pill border-gold text-gold w-[27vw] p-2"
+                            className="card border-gold text-gold text-[1.5vw] outline-none w-[27vw] p-2"
                         >
                             <option value="rating">Rating</option>
                             <option value="year">Year</option>
@@ -41,18 +53,20 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
                         </select>
                         <button
                             onClick={() => setAsc(!asc)}
-                            className="pill px-3 py-2 text-gold"
+                            className="card px-3 py-2 text-gold text-[1.5vw]"
                         >
                             {asc ? '↑' : '↓'}
                         </button>
                     </div>
                 </div>
+
+                {/* Filters */}
                 <div className="grid grid-cols-6 grid-rows-3 w-[60vw] gap-[1vw]">
                     {
                         genres.map((genre, i) => (
                             <div
                                 key={genre.name}
-                                className={`pill flex items-center justify-center text-gold ${genre.active ? 'active' : ''}`}
+                                className={`card flex items-center justify-center text-gold text-[1.5vw] ${genre.active ? 'active' : ''}`}
                                 onClick={() => toggleGenre(i)}
                             >
                                 {genre.name}
@@ -67,6 +81,6 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
                 <div className="w-full h-[0.3vw] bg-gold" />
                 <div className="w-full h-[0.1vw] bg-gold" />
             </div>
-        </div>
+        </section>
     )
 }

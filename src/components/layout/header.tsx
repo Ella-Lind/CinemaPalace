@@ -20,7 +20,7 @@ export default function Navbar() {
         `font-cormorant text-black text-[clamp(1rem,2vw,3rem)] ${pathname === href ? "underline" : "no-underline"} margin: 0`;
 
     return (
-        <div className="relative w-[70vw]">
+        <header className="relative w-[70vw]">
             <img src="/Header.svg" alt="Navigation bar" className="w-full h-auto" />
 
             <nav className="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-8">
@@ -51,6 +51,6 @@ export default function Navbar() {
                 </div>
 
             </nav>
-        </div>
+        </header>
     );
 }

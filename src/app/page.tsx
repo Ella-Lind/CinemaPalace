@@ -4,7 +4,10 @@ import Footer from "@/components/layout/footer";
 import MovieBigCard from "@/components/ui/movie-big-card";
 import MovieStrip from "@/components/features/movie-strip";
 import MovieFilters from "@/components/features/movie-filters";
+import MovieGrid from "@/components/features/movie-grid";
 import MovieQuery from "@/types";
+import Movie from "@/types";
+import MovieListResponse from "@types";
 import { getMovie, getMovieList } from "@/lib/api";
 
 export default async function Home() {
@@ -17,9 +20,10 @@ export default async function Home() {
                 <Header/>
                 <MovieBigCard movie={movie} onHomePage={true}/>
             </div>
-            <img src="/currentlyrunning.svg" className="w-[50vw]"/>
-            <MovieStrip movieList={currentlyRunning.results}/>
+            <img src="/currentlyrunning.svg" className="w-[80vw]"/>
+            <MovieStrip movieList={currentlyRunning.movieList}/>
             <MovieFilters initialGenres={genres} />
+            <MovieGrid result={currentlyRunning} />
             <Footer/>
         </main>
     );
@@ -27,7 +31,7 @@ export default async function Home() {
 
 const movie = {
     id: 1,
-        title: 'The Shawshank Redemption',
+    title: 'The Shawshank Redemption',
     year: 1994,
     releaseDate: '1994-09-23',
     genres: [ 'Drama', 'Crime' ],
@@ -48,7 +52,7 @@ const currentlyRunning = {
     limit: 10,
     total: 50,
     totalPages: 5,
-    results: [
+    movieList: [
         {
             id: 21,
             title: 'Alien',

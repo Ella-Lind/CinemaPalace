@@ -31,7 +31,6 @@ function FilmStripUnit({ movie, speedRef }: { movie: Movie, speedRef: RefObject<
                 <div className="w-[10vw] h-[15vw] shrink-0 overflow-hidden">
                     <motion.img
                         src={movie.posterUrl}
-                        alt={movie.title}
                         className="w-[10vw] h-[15vw] object-cover shrink-0 pointer-events-auto"
                         whileHover={{ scale: 1.2 }}
                         onMouseEnter={() => speedRef.current = 0 } onMouseLeave={() => speedRef.current = 30 }
@@ -107,5 +106,3 @@ export default function MovieStrip({ movieList }: { movieList: Movie[] }) {
         </div>
     )
 }
-
-

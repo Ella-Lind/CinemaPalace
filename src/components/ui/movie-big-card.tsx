@@ -2,20 +2,23 @@ import { Movie } from "@/types";
 
 export default function MovieBigCard({ movie, onHomePage }: { movie: Movie, onHomePage: boolean }){ // TODO better name
     return (
-        <div className= "card flex flex-col w-[90vw] gap-2 p-4" >
+        <article className= "card flex flex-col w-[90vw] gap-2 p-4" >
             <div className= "flex flex-row items-center overflow-visible gap-1px w-[92vw] justify-between ">
                 <h1 className="font-title text-gold text-[2.5vw] whitespace-nowrap  h-[3vw]">
                     { movie.title }
                 </h1>
                 <img src="/ribbon.svg" alt="Today in imax" className="w-[18vw]" />
             </div>
+
             <div className= "flex flex-row items-center gap-10 w-fill">
+                {/* Trailer */}
                 <iframe
                     src= { movie.trailerUrl }
                     style={{ width: `55vw`, height: 'auto', aspectRatio: '16 / 9' }}
                     allowFullScreen
                 />
-                <div className= "flex flex-col gap-2" >
+                {/* Summary ect */}
+                <section className= "flex flex-col gap-2 items-center" >
                     <p className= "font-paragraf text-base text-gold text-[1.5vw] w-full">
                        { movie.description }
                     </p>
@@ -26,9 +29,11 @@ export default function MovieBigCard({ movie, onHomePage }: { movie: Movie, onHo
                     <p className= "ont-paragraf text-base text-gold text-[1.5vw]" >{movie.cast.join(", ")}</p>
                     <div className="w-full h-[0.1vw] bg-gold" />
                     <p className= "ont-paragraf text-base text-gold text-[1.5vw]" >{movie.genres.join(", ")}</p>
-                    <img src="/Ticket.svg" alt="get ticket" className="w-[18vw] h-auto" />
-                </div>
+                    <nav className="flex justify-between w-fill" >
+                        <img src="/Ticket.svg" alt="get ticket" className="w-[18vw] h-auto" /> // TODO add link to movie page
+                    </nav>
+                </section>
             </div>
-        </div>
+        </article>
     )
 }
