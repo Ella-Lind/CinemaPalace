@@ -9,7 +9,7 @@ export default function MovieGrid({ result }: { result: MovieListResponse }) {
 
     const pages = Array.from({ length: result.totalPages }, (_, i) => i + 1);
 
-    return (
+    return ( // TODO add links to movie pages and add summary card, make movie thingy reusable ui component.
         <div className="flex flex-col items-center">
             {/* Movie grid */}
             <div className="grid grid-cols-4 w-[85vw] gap-[1vw] overflow-hidden" >
