@@ -39,6 +39,8 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
                         />
                         <img src="/search_icon.svg" className="absolute left-3 top-1/2 -translate-y-1/2 w-[1.5vw] h-auto color-gold" />
                     </div>
+
+                    {/* sort */}
                     <div className="flex flex-row gap-[1vw]" >
                         <select
                             value={sortBy}

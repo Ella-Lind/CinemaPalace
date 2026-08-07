@@ -7,11 +7,9 @@ export default function MovieBigCard({ movie, onHomePage }: { movie: Movie, onHo
                 <h1 className="font-title text-gold text-[2.5vw] whitespace-nowrap  h-[3vw]">
                     { movie.title }
                 </h1>
-                <img
-                    src="/ribbon.svg"
-                    disabled={onHomePage === false}
-                    className="w-[18vw] disabled:opacity-0 disabled:pointer-events-none"
-                />
+                {onHomePage && (
+                    <img src="/ribbon.svg" className="w-[18vw]" />
+                )}
             </div>
 
             <div className= "flex flex-row items-center gap-10 w-fill">
@@ -34,11 +32,9 @@ export default function MovieBigCard({ movie, onHomePage }: { movie: Movie, onHo
                     <div className="w-full h-[0.1vw] bg-gold" />
                     <p className= "ont-paragraf text-base text-gold text-[1.5vw]" >{movie.genres.join(", ")}</p>
                     <nav className="flex justify-between w-fill" >
-                        <img
-                            src="/Ticket.svg"
-                            disabled={onHomePage === false}
-                            className="w-[18vw] disabled:opacity-0 disabled:pointer-events-none"
-                        />
+                        {onHomePage && (
+                            <img src="/Ticket.svg" className="w-[18vw]" />
+                        )}
                     </nav>
                 </section>
             </div>
