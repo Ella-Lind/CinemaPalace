@@ -1,16 +1,17 @@
 'use client'
 import BookTicketsInfo from "./book-tickets-info";
+import TicketPricing from "./book-tickets-pricing";
 import SeatRow from "@/components/ui/seat-row";
-import { Seat, SeatStatus } from "@/types/index";
+import { Seat, SeatStatus, SelectedSeat } from "@/types/index";
 import { useState, } from 'react';
 
 export default function BookTickets() {
     const [nrOfTickets, setNrOfTickets] = useState(1);
     const [cinema, setSeats] = useState<Seat[][]>(initialCinema);
-    const [hasSelected, setHasSelected] = useState(false);
+    const [selectedSeats, setSelectedSeats] = useState<SelectedSeat[]>([]);
 
     const toggleSeats = (rowIndex: number, start: number, end: number) => {
-        setHasSelected(!hasSelected)
+        const isDeselecting = cinema[rowIndex][start].status === SeatStatus.Selected;
         setSeats(prev => prev.map((row, rIdx) => {
             if (rIdx !== rowIndex) return row;
             return row.map((seat, cIdx) => {
@@ -23,11 +24,23 @@ export default function BookTickets() {
                 };
             });
         }));
+
+        if (isDeselecting) {
+            setSelectedSeats([]);
+        } else {
+            const newSeats = Array.from({ length: end - start + 1 }, (_, i) => ({
+                row: rowIndex,
+                col: start + i,
+                isPremium: cinema[rowIndex][start + i].isPremium,
+            }));
+            setSelectedSeats(prev => [...prev, ...newSeats]);
+        }
     };
 
     return (
         <article className="card flex flex-col w-[90vw] items-center p-[2vw]" >
             <BookTicketsInfo nrOfTickets={nrOfTickets} setNrOfTickets={setNrOfTickets} />
+
             <section >
                 <img src="/screen.svg" className="w-full -mb-[4vw] -mt-[1vw]" />
                 <div className="flex flex-col gap-1" >
@@ -38,12 +51,16 @@ export default function BookTickets() {
                                 row={rowIndex}
                                 nrOfTickets={nrOfTickets}
                                 toggleSeats={toggleSeats}
-                                hasSelected={hasSelected}
+                                hasSelected={selectedSeats.length > 0}
                             />
                         </div>
                     ))}
                 </div>
             </section>
+
+            <div className="mt-[4vw]">
+                <TicketPricing seats={selectedSeats} />
+            </div>
 
         </article>
     );
@@ -69,5 +86,5 @@ const initialCinema: Seat[][] = [
     // row 6 - 25 seats, middle 13 premium
     Array.from({ length: 25 }, (_, i) => createSeat(6, i, i >= 6 && i <= 18)),
     // row 7 - 28 seats, middle 17 premium
-    Array.from({ length: 28 }, (_, i) => createSeat(7, i, i >= 6 && i <= 22)),
+    Array.from({ length: 28 }, (_, i) => createSeat(7, i, i >= 6 && i <= 21)),
 ];
