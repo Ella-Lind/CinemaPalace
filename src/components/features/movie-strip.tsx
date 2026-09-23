@@ -1,5 +1,5 @@
 'use client';
-
+import Link from "next/link";
 import { useRef, useEffect, useState, } from 'react';
 import { Movie } from "@/types";
 import { motion, useMotionValue } from 'motion/react';
@@ -29,12 +29,14 @@ function FilmStripUnit({ movie, speedRef }: { movie: Movie, speedRef: RefObject<
 
                 {/* Poster */}
                 <div className="w-[10vw] h-[15vw] shrink-0 overflow-hidden">
-                    <motion.img
-                        src={movie.posterUrl}
-                        className="w-[10vw] h-[15vw] object-cover shrink-0 pointer-events-auto"
-                        whileHover={{ scale: 1.2 }}
-                        onMouseEnter={() => speedRef.current = 0 } onMouseLeave={() => speedRef.current = 30 }
-                    />
+                    <Link href={`/movie/${movie.id}`}>
+                        <motion.img
+                            src={movie.posterUrl}
+                            className="w-[10vw] h-[15vw] object-cover shrink-0 pointer-events-auto"
+                            whileHover={{ scale: 1.2 }}
+                            onMouseEnter={() => speedRef.current = 0 } onMouseLeave={() => speedRef.current = 30 }
+                        />
+                    </Link>
                 </div>
 
                 {/* Summary hover popup */}

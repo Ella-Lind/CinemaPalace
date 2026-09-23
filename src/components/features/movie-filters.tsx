@@ -1,20 +1,23 @@
 'use client'
 import { useState, } from 'react';
+import MovieQuery from '@types';
 
-export default function MovieFilters({ initialGenres }: { initialGenres: string[]}) {
+export default function MovieFilters({ initialGenres, movieQuery, setMovieQuery}: { MovieFiltersProps, initialGenres: string[]}) {
     const [genres, setGenres] = useState(
         initialGenres.map(genre => ({ name: genre, active: false }))
     );
 
     const toggleGenre = (index: number) => {
-        setGenres(prev => prev.map((genre, i) =>
-            i === index ? { ...genre, active: !genre.active } : genre
-        ));
+        setGenres(prev => prev.map((genre, i) => {
+            if (genre.active) return { ...genre, active: !genre.active }
+            else return i === index ? { ...genre, active: !genre.active } : genre
+        }));
     };
 
     const [search, setSearch] = useState('');
     const [sortBy, setSortBy] = useState('Sort by...');
     const [asc, setAsc] = useState(false);
+
 
     return (
         <section className="flex flex-col w-[90vw] gap-[1vw]">
@@ -33,7 +36,7 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
                             type="text"
                             placeholder="Search..."
                             value={search}
-                            onChange={(e) => setSearch(e.target.value)}
+                            onChange={(e) => { setSearch(e.target.value); setMovieQuery({ ...movieQuery, search: e.target.value }); }}
                             className="bg-background text-gold border border-border rounded px-4 py-2 pl-12
                              outline-none focus:border-gold placeholder:text-gold/50 text-[1.5vw]"
                         />
@@ -44,7 +47,7 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
                     <div className="flex flex-row gap-[1vw]" >
                         <select
                             value={sortBy}
-                            onChange={(e) => setSortBy(e.target.value)}
+                            onChange={(e) => { setSortBy(e.target.value); setMovieQuery({ ...movieQuery, sort:e.target.value})} }
                             className="card border-gold text-gold text-[1.5vw] outline-none w-[27vw] p-2"
                         >
                             <option value="rating">Rating</option>
@@ -54,7 +57,7 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
                             <option value="runtime">Runtime</option>
                         </select>
                         <button
-                            onClick={() => setAsc(!asc)}
+                            onClick={() => { setAsc(!asc); setMovieQuery({ ...movieQuery, order:(asc ? "asc" : "desc")}) }}
                             className="card px-3 py-2 text-gold text-[1.5vw]"
                         >
                             {asc ? '↑' : '↓'}
@@ -69,7 +72,12 @@ export default function MovieFilters({ initialGenres }: { initialGenres: string[
                             <div
                                 key={genre.name}
                                 className={`card flex items-center justify-center text-gold text-[1.5vw] ${genre.active ? 'active' : ''}`}
-                                onClick={() => toggleGenre(i)}
+                                onClick={() => {
+                                    toggleGenre(i);
+                                    setMovieQuery(prevQuery => ({
+                                    ...prevQuery,
+                                    genre: prevQuery.genre === genre.name ? "" : genre.name
+                                }));}}
                             >
                                 {genre.name}
                             </div>

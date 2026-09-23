@@ -1,4 +1,5 @@
 import { Movie } from "@/types";
+import Link from "next/link";
 
 export default function MovieBigCard({ movie, onHomePage }: { movie: Movie, onHomePage: boolean }){
     return (
@@ -28,12 +29,18 @@ export default function MovieBigCard({ movie, onHomePage }: { movie: Movie, onHo
                     <h1 className= "font-paragraf text-base text-gold text-[1.5vw] font-bold">
                         Starring
                     </h1>
-                    <p className= "ont-paragraf text-base text-gold text-[1.5vw]" >{movie.cast.join(", ")}</p>
+                    <p className= "font-paragraf text-base text-gold text-[1.5vw]" >{movie.cast.join(", ")}</p>
                     <div className="w-full h-[0.1vw] bg-gold" />
                     <p className= "ont-paragraf text-base text-gold text-[1.5vw]" >{movie.genres.join(", ")}</p>
-                    <nav className="flex justify-between w-fill" >
+                    <nav className="flex justify-between">
                         {onHomePage && (
-                            <img src="/Ticket.svg" className="w-[18vw]" />
+                            <Link href={`/movie/${movie.id}`}>
+                                <img
+                                    src="/Ticket.svg"
+                                    className="w-[18vw]"
+                                    alt="Köp biljett"
+                                />
+                            </Link>
                         )}
                     </nav>
                 </section>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Header from "@components/layout/header";
+import Header from "@/components/layout/header";
 
 export default function ContactPage() {
     return (

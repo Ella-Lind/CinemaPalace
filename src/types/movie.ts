@@ -15,11 +15,3 @@ export type Movie = {
     posterUrl: string;
     trailerUrl: string;
 }
-
-export type MovieListResponse = {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-    movieList: array<Movie>
-}

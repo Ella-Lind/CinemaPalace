@@ -1,4 +1,6 @@
+'use client'
 import Link from "next/link";
+import { useState, useEffect } from 'react';
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import MovieBigCard from "@/components/ui/movie-big-card";
@@ -8,11 +10,58 @@ import MovieGrid from "@/components/features/movie-grid";
 import MovieQuery from "@/types";
 import Movie from "@/types";
 import MovieListResponse from "@types";
-import { getMovie, getMovieList } from "@/lib/api";
+import { getMovie, getMovieList, getGenres } from "@/lib/api";
 
-export default async function Home() {
-//    const movie = await getMovie(1);
-//    const currentlyRunning = await getMovieList({limit: 10})
+export default function Home() {
+    const [isLoading, setIsLoading] = useState(true);
+    const [movie, setMovie] = useState({});
+    const [currentlyRunning, setCurrentlyRunning] = useState({});
+    const [genres, setGenres] = useState([]);
+    const [movieQuery, setMovieQuery] = useState({});
+    const [movieList, setMovieList] = useState({});
+
+    useEffect(() => {
+        const fetchInitialData = async () => {
+            try {
+                const fetchedMovie = await getMovie(1);
+                setMovie(fetchedMovie);
+
+                const fetchedCurrentlyRunning = await getMovieList({ limit: 10 });
+                setCurrentlyRunning(fetchedCurrentlyRunning);
+
+                const fetchedGenres = await getGenres();
+                setGenres(fetchedGenres);
+
+                const fetchedMovieList = await getMovieList(movieQuery);
+                setMovieList(fetchedMovieList);
+
+            } catch (error) {
+                console.error("Fel vid hämtning: ", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+        fetchInitialData();
+    }, []);
+
+    useEffect(() => {
+        const delayTimer = setTimeout(async () => {
+            const tmp = await getMovieList(movieQuery);
+            setMovieList(tmp);
+        }, 500);
+
+        return () => {
+            clearTimeout(delayTimer);
+        };
+    }, [movieQuery]);
+
+    if (isLoading) {
+        return (
+            <div className="flex h-screen w-full items-center justify-center bg-background" >
+                <h1 className="text-2xl">Loading...</h1>
+            </div>
+        );
+    }
 
     return  (
         <main style={{  display: "flex", flexDirection: "column", alignItems: "center", gap: "4vw",}}>
@@ -21,14 +70,15 @@ export default async function Home() {
                 <MovieBigCard movie={movie} onHomePage={true}/>
             </div>
             <img src="/currentlyrunning.svg" className="w-[80vw]"/>
-            <MovieStrip movieList={currentlyRunning.movieList}/>
-            <MovieFilters initialGenres={genres} />
-            <MovieGrid result={currentlyRunning} />
+            <MovieStrip movieList={currentlyRunning.results}/>
+            <MovieFilters initialGenres={genres} movieQuery={movieQuery} setMovieQuery={setMovieQuery}/>
+            <MovieGrid result={movieList} movieQuery={movieQuery} setMovieQuery={setMovieQuery} />
             <Footer/>
         </main>
     );
 }
 
+/**
 const movie = {
     id: 1,
     title: 'The Shawshank Redemption',
@@ -246,3 +296,4 @@ const genres = [
     "War",
     "Western"
 ]
+**/
